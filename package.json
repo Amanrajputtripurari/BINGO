@@ -1,0 +1,21 @@
+{
+  "name": "bingo",
+  "private": true,
+  "workspaces": [
+    "client",
+    "server"
+  ],
+  "scripts": {
+    "dev": "concurrently \"npm run dev -w server\" \"npm run dev -w client\"",
+    "build": "npm run build -w server && npm run build -w client",
+    "build:prod": "npm run build -w server && npm run build:prod -w client",
+    "start": "NODE_ENV=production npm run start -w server",
+    "start:pm2": "pm2 start ecosystem.config.cjs --env production",
+    "stop:pm2": "pm2 stop bingo",
+    "restart:pm2": "pm2 restart bingo",
+    "logs:pm2": "pm2 logs bingo"
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.2"
+  }
+}
