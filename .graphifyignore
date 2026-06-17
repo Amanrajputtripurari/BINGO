@@ -1,0 +1,11 @@
+node_modules/
+dist/
+.venv-graphify/
+client/dist/
+server/dist/
+client/public/animated-emoji/
+*.webm
+*.mp4
+package-lock.json
+graphify-out/.graphify_*
+graphify-out/cost.json

@@ -13,7 +13,10 @@
     "start:pm2": "pm2 start ecosystem.config.cjs --env production",
     "stop:pm2": "pm2 stop bingo",
     "restart:pm2": "pm2 restart bingo",
-    "logs:pm2": "pm2 logs bingo"
+    "logs:pm2": "pm2 logs bingo",
+    "graphify:setup": "python3 -m venv .venv-graphify && .venv-graphify/bin/pip install -q graphifyy && mkdir -p graphify-out && .venv-graphify/bin/python -c \"import sys; open('graphify-out/.graphify_python','w').write(sys.executable)\"",
+    "graphify": ".venv-graphify/bin/graphify update .",
+    "graphify:watch": ".venv-graphify/bin/graphify watch ."
   },
   "devDependencies": {
     "concurrently": "^9.1.2"

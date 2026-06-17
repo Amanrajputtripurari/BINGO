@@ -120,6 +120,35 @@ Open **http://localhost:3001** — frontend and backend run on the **same port**
 
 Copy `.env.example` and edit `ecosystem.config.cjs` before deploying.
 
+## Knowledge Graph (graphify)
+
+This repo includes a [graphify](https://github.com/safishamsi/graphify) knowledge graph for architecture navigation.
+
+**First-time setup:**
+
+```bash
+npm run graphify:setup   # creates .venv-graphify and installs graphifyy
+npm run graphify         # AST-only rebuild (no LLM cost)
+```
+
+**Outputs** in `graphify-out/`:
+
+| File | Purpose |
+|------|---------|
+| `graph.html` | Interactive graph — open in browser |
+| `GRAPH_REPORT.md` | Architecture audit (god nodes, communities) |
+| `graph.json` | Raw graph data |
+| `wiki/index.md` | Agent-friendly wiki entry point |
+
+**Keep graph current after code changes:**
+
+```bash
+npm run graphify         # fast AST update
+npm run graphify:watch   # auto-update on file changes
+```
+
+Git hooks (post-commit) also run AST updates automatically. Cursor rule at `.cursor/rules/graphify.mdc` tells agents to use the graph before exploring code.
+
 ### PM2 notes
 
 - Use **1 instance** (`instances: 1`) — game state is in-memory on a single process
